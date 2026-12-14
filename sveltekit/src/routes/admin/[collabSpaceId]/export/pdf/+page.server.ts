@@ -27,7 +27,9 @@ export const load: PageServerLoad = async ({ locals, params, cookies, url }) => 
 		onlyStudentRated: isOn(url.searchParams.get('student_rated')),
 		task: isOn(url.searchParams.get('task')),
 		systemPrompt: isOn(url.searchParams.get('system')),
-		ratings: isOn(url.searchParams.get('ratings'))
+		ratings: isOn(url.searchParams.get('ratings')),
+		// Off by default: display names are only exported when explicitly asked for.
+		names: isOn(url.searchParams.get('names'))
 	};
 
 	const collabSpace = await prisma.collabSpace.findFirst({
@@ -80,7 +82,7 @@ export const load: PageServerLoad = async ({ locals, params, cookies, url }) => 
 	const mathRender = collabSpace.mathRender;
 	const chats = collabSpace.collabChats.map((chat) => ({
 		id: chat.id,
-		username: chat.username,
+		username: options.names ? chat.username : null,
 		createdAt: chat.createdAt,
 		teacherRating: toRating(chat.teacher_rating),
 		studentRating: toRating(chat.student_rating),
