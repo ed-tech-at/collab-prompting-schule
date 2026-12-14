@@ -15,6 +15,8 @@
 	const lang = $derived((page.data.lang as Lang | undefined) ?? 'de');
 	const t = $derived(tr(lang));
 	const isAdmin = $derived(Boolean(page.data.isAdmin));
+	// Print views (PDF export) render without header and footer.
+	const bare = $derived(Boolean(page.data.bare));
 </script>
 
 <svelte:head>
@@ -27,6 +29,9 @@
 	<link rel="stylesheet" href={asset("/fonts/fontawesome-free-7.2.0-web/css/all.min.css")} />
 
 </svelte:head>
+{#if bare}
+	{@render children()}
+{:else}
 <Header
 	navItems={navItems}
 	{lang}
@@ -42,6 +47,7 @@
 		<a href="https://www.tugraz.at/go/flaait" target="_blank">FLAAIT Group at LLT at TU Graz</a>
 	</div>
 </footer>
+{/if}
 
 <style>
 	/* :global(html, body) {

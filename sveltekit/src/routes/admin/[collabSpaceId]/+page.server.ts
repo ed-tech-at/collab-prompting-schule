@@ -5,6 +5,7 @@ import { resolve } from '$app/paths';
 import { clearJwtCookie, getJwtCookie, setJwtCookie } from '$lib/server/jwt';
 import { localize, msg, tr } from '$lib/i18n';
 import { loginAdminForSpace } from '$lib/server/space-login';
+import { parseApiType } from '$lib/api-type';
 
 const escapeHtml = (value: string) =>
 	value
@@ -155,6 +156,7 @@ export const actions: Actions = {
 						? { api_key: typeof apiKey === 'string' && apiKey ? apiKey : null }
 						: {}),
 					model: typeof model === 'string' && model ? model : null,
+					api_type: parseApiType(data.get('api_type')),
 					password,
 					student_pw: typeof studentPw === 'string' && studentPw ? studentPw : null,
 					mathRender,

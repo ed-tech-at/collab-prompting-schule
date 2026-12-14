@@ -93,6 +93,7 @@ export const CollabSpaceScalarFieldEnum = {
   base_url: 'base_url',
   api_key: 'api_key',
   model: 'model',
+  api_type: 'api_type',
   password: 'password',
   student_pw: 'student_pw',
   cryptVersion: 'cryptVersion',
