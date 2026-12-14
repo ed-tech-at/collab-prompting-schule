@@ -296,7 +296,11 @@
 			<form method="GET" action={localize(resolve(`/admin/${data.collabSpace.id}/export/pdf`), data.lang)} target="_blank" class="pdf-options">
 				<input type="hidden" name="print" value="1" />
 				<label class="math-render-toggle">
-					<input type="checkbox" name="rated" value="1" checked />
+					<input type="checkbox" name="student_rated" value="1" checked />
+					{t('Nur von Lernenden bewertete Chats', 'Only chats rated by learners')}
+				</label>
+				<label class="math-render-toggle">
+					<input type="checkbox" name="rated" value="1" />
 					{t('Nur von Lehrenden bewertete Chats', 'Only chats rated by teachers')}
 				</label>
 				<label class="math-render-toggle">

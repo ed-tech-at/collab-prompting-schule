@@ -23,7 +23,8 @@ export const load: PageServerLoad = async ({ locals, params, cookies, url }) => 
 	);
 
 	const options = {
-		onlyRated: isOn(url.searchParams.get('rated')),
+		onlyTeacherRated: isOn(url.searchParams.get('rated')),
+		onlyStudentRated: isOn(url.searchParams.get('student_rated')),
 		task: isOn(url.searchParams.get('task')),
 		systemPrompt: isOn(url.searchParams.get('system')),
 		ratings: isOn(url.searchParams.get('ratings'))
@@ -45,7 +46,8 @@ export const load: PageServerLoad = async ({ locals, params, cookies, url }) => 
 				where: {
 					hidden: false,
 					toDelete: null,
-					...(options.onlyRated ? { teacher_rating: { in: RATING_VALUES } } : {})
+					...(options.onlyTeacherRated ? { teacher_rating: { in: RATING_VALUES } } : {}),
+					...(options.onlyStudentRated ? { student_rating: { in: RATING_VALUES } } : {})
 				},
 				orderBy: { createdAt: 'asc' },
 				select: {
@@ -95,9 +97,10 @@ export const load: PageServerLoad = async ({ locals, params, cookies, url }) => 
 		}))
 	}));
 
-	const teacherRatings = chats
-		.map((chat) => chat.teacherRating)
-		.filter((rating): rating is number => rating !== null);
+	const average = (ratings: (number | null)[]) => {
+		const given = ratings.filter((rating): rating is number => rating !== null);
+		return given.length > 0 ? given.reduce((sum, rating) => sum + rating, 0) / given.length : null;
+	};
 
 	return {
 		bare: true,
@@ -121,10 +124,8 @@ export const load: PageServerLoad = async ({ locals, params, cookies, url }) => 
 				(sum, chat) => sum + chat.entries.reduce((n, entry) => n + entry.images.length, 0),
 				0
 			),
-			averageTeacherRating:
-				teacherRatings.length > 0
-					? teacherRatings.reduce((sum, rating) => sum + rating, 0) / teacherRatings.length
-					: null
+			averageTeacherRating: average(chats.map((chat) => chat.teacherRating)),
+			averageStudentRating: average(chats.map((chat) => chat.studentRating))
 		},
 		chats,
 		exportedAt: new Date()
