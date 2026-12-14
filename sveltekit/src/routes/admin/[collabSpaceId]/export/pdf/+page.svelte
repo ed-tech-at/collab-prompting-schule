@@ -36,8 +36,12 @@
 		});
 	const formatTime = (value: Date | string) =>
 		new Date(value).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+	const showNames = $derived(data.options.names);
 	const ownerLabel = (username: string | null) =>
 		username?.trim() || t('ohne Anzeigename', 'no display name');
+	// Without names, participants appear only by role.
+	const learnerLabel = (username: string | null) =>
+		showNames ? ownerLabel(username) : t('Lernende:r', 'Learner');
 	const apiTypeLabel = (apiType: string | null) =>
 		apiType === 'responses' ? 'Responses API' : 'Chat Completions API';
 
@@ -173,7 +177,7 @@
 				{#each data.chats as chat, index}
 					<li>
 						<a href={`#chat-${chat.id}`}>
-							<span class="toc-label">{index + 1}. Chat #{chat.id} – {ownerLabel(chat.username)}</span>
+							<span class="toc-label">{index + 1}. Chat #{chat.id}{#if showNames} – {ownerLabel(chat.username)}{/if}</span>
 							<span class="toc-leader"></span>
 							<span class="toc-count">{chat.entries.length} {t('Nachrichten', 'messages')}</span>
 						</a>
@@ -186,7 +190,7 @@
 			<section class="sheet chat-section" id={`chat-${chat.id}`}>
 				<h2 class="chat-title">{index + 1}. Chat #{chat.id}</h2>
 				<p class="chat-meta">
-					{ownerLabel(chat.username)} · {formatDateTime(chat.createdAt)} · {chat.entries.length} {t('Nachrichten', 'messages')}
+					{#if showNames}{ownerLabel(chat.username)} · {/if}{formatDateTime(chat.createdAt)} · {chat.entries.length} {t('Nachrichten', 'messages')}
 				</p>
 
 				{#if showRatings && (chat.studentRating || chat.teacherRating || chat.studentComment || chat.teacherComment)}
@@ -214,7 +218,7 @@
 					{#each chat.entries as entry (entry.id)}
 						<div class={`turn ${entry.role}`}>
 							<div class="turn-who">
-								<span class="turn-name">{entry.role === 'user' ? ownerLabel(chat.username) : t('KI', 'AI')}</span>
+								<span class="turn-name">{entry.role === 'user' ? learnerLabel(chat.username) : t('KI', 'AI')}</span>
 								<span class="turn-time">{formatTime(entry.createdAt)}</span>
 							</div>
 							<div class="turn-text">
