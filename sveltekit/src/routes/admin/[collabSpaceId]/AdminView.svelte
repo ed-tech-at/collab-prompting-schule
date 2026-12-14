@@ -38,6 +38,7 @@
 		base_url: data.collabSpace.base_url ?? '',
 		api_key: data.collabSpace.api_key ?? '',
 		model: data.collabSpace.model ?? '',
+		api_type: data.collabSpace.api_type,
 		password: data.collabSpace.password,
 		student_pw: data.collabSpace.student_pw ?? '',
 		cryptVersion: data.collabSpace.cryptVersion,
@@ -155,6 +156,15 @@
 						<td>
 							<input name="manageEmail" type="email" bind:value={collabSpace.manageEmail}/>
 							<p class="field-help">{t('Wird für Benachrichtigungen und Meldungen zum CollabSpace verwendet. Dadurch wird kein Account erstellt.', 'Used for notifications and reports about the CollabSpace. No account is created.')}</p>
+						</td>
+					</tr>
+					<tr>
+						<th>{t('Schnittstellen-Typ', 'Interface type')}</th>
+						<td>
+							<select name="api_type" bind:value={collabSpace.api_type}>
+								<option value="chat_completions">Chat Completions API (/v1/chat/completions)</option>
+								<option value="responses">Responses API (/v1/responses)</option>
+							</select>
 						</td>
 					</tr>
 					<tr>
@@ -278,6 +288,35 @@
 					</a>
 				{/if}
 			</div>
+		</div>
+
+		<div class="export-zone pdf-zone">
+			<h3><i class="fas fa-file-pdf"></i> {t('PDF-Dokumentation', 'PDF documentation')}</h3>
+			<p>{t('Gestaltetes Sammeldokument aller Chats zur Dokumentation der Unterrichtseinheit. Öffnet eine Druckansicht – dort „Als PDF speichern“ wählen. Hochgeladene Bilder sind immer enthalten, versteckte Chats nie.', 'Designed collection of all chats to document the lesson. Opens a print view – choose “Save as PDF” there. Uploaded images are always included, hidden chats never.')}</p>
+			<form method="GET" action={localize(resolve(`/admin/${data.collabSpace.id}/export/pdf`), data.lang)} target="_blank" class="pdf-options">
+				<input type="hidden" name="print" value="1" />
+				<label class="math-render-toggle">
+					<input type="checkbox" name="rated" value="1" checked />
+					{t('Nur von Lehrenden bewertete Chats', 'Only chats rated by teachers')}
+				</label>
+				<label class="math-render-toggle">
+					<input type="checkbox" name="task" value="1" />
+					{t('Aufgabe einschließen', 'Include task')}
+				</label>
+				<label class="math-render-toggle">
+					<input type="checkbox" name="system" value="1" />
+					{t('Systemprompt & Modell einschließen', 'Include system prompt & model')}
+				</label>
+				<label class="math-render-toggle">
+					<input type="checkbox" name="ratings" value="1" />
+					{t('Bewertungen & Kommentare einschließen', 'Include ratings & comments')}
+				</label>
+				<div class="export-actions">
+					<button type="submit" class="btn btn-ghost">
+						{t('PDF erstellen', 'Create PDF')} <i class="fas fa-file-pdf"></i>
+					</button>
+				</div>
+			</form>
 		</div>
 	</div>
 </section>
@@ -458,6 +497,21 @@
 
 	.export-zone p {
 		color: var(--muted);
+	}
+
+	.pdf-options {
+		display: grid;
+		gap: 0.15rem;
+		justify-items: start;
+	}
+
+	.pdf-options .math-render-toggle {
+		margin-top: 0.35rem;
+		font-weight: 500;
+	}
+
+	.pdf-options .export-actions {
+		margin-top: 0.75rem;
 	}
 
 	.export-actions {

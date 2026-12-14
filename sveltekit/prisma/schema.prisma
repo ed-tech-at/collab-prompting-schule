@@ -29,6 +29,7 @@ model CollabSpace {
   base_url      String?
   api_key      String?
   model      String?
+  api_type   String  @default("chat_completions") // "chat_completions" | "responses"
 
   password String
   student_pw String?

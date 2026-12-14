@@ -1,11 +1,9 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import prisma from '$lib/server/db';
-import { getJwtCookie } from '$lib/server/jwt';
+import { exportDate, requireAdminExportSession } from '$lib/server/admin-export';
 import { buildZip, type ZipEntry } from '$lib/server/zip';
 import { msg, tr } from '$lib/i18n';
-
-const exportDate = (date: Date) => date.toISOString().slice(0, 10);
 
 const DATA_URL_PATTERN = /^data:(image\/[a-z0-9+.-]+);base64,(.*)$/;
 const FILE_EXTENSIONS: Record<string, string> = {
@@ -19,27 +17,21 @@ const FILE_EXTENSIONS: Record<string, string> = {
 const MAX_EXPORT_IMAGE_BYTES = 512 * 1024 * 1024;
 
 export const GET: RequestHandler = async ({ locals, params, cookies, url }) => {
-	const collabSpaceId = Number(params.collabSpaceId);
-	if (!Number.isInteger(collabSpaceId) || collabSpaceId <= 0) {
-		throw error(400, msg(locals.lang).invalidSpaceId);
-	}
-
-	const cookiePayload = await getJwtCookie<{ password?: string }>(
-		cookies,
-		`collabSpacePw${collabSpaceId}`
+	const { collabSpaceId, password } = await requireAdminExportSession(
+		locals.lang,
+		params.collabSpaceId,
+		cookies
 	);
-	if (!cookiePayload?.password) {
-		throw error(403, msg(locals.lang).invalidAdminSession);
-	}
 
 	const collabSpace = await prisma.collabSpace.findFirst({
-		where: { id: collabSpaceId, password: cookiePayload.password, toDelete: null },
+		where: { id: collabSpaceId, password, toDelete: null },
 		select: {
 			id: true,
 			title: true,
 			manageEmail: true,
 			base_url: true,
 			model: true,
+			api_type: true,
 			cryptVersion: true,
 			mathRender: true,
 			imageUpload: true,
