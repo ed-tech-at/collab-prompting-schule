@@ -43,6 +43,7 @@ export type CollabSpaceMinAggregateOutputType = {
   base_url: string | null
   api_key: string | null
   model: string | null
+  api_type: string | null
   password: string | null
   student_pw: string | null
   cryptVersion: number | null
@@ -61,6 +62,7 @@ export type CollabSpaceMaxAggregateOutputType = {
   base_url: string | null
   api_key: string | null
   model: string | null
+  api_type: string | null
   password: string | null
   student_pw: string | null
   cryptVersion: number | null
@@ -79,6 +81,7 @@ export type CollabSpaceCountAggregateOutputType = {
   base_url: number
   api_key: number
   model: number
+  api_type: number
   password: number
   student_pw: number
   cryptVersion: number
@@ -109,6 +112,7 @@ export type CollabSpaceMinAggregateInputType = {
   base_url?: true
   api_key?: true
   model?: true
+  api_type?: true
   password?: true
   student_pw?: true
   cryptVersion?: true
@@ -127,6 +131,7 @@ export type CollabSpaceMaxAggregateInputType = {
   base_url?: true
   api_key?: true
   model?: true
+  api_type?: true
   password?: true
   student_pw?: true
   cryptVersion?: true
@@ -145,6 +150,7 @@ export type CollabSpaceCountAggregateInputType = {
   base_url?: true
   api_key?: true
   model?: true
+  api_type?: true
   password?: true
   student_pw?: true
   cryptVersion?: true
@@ -250,6 +256,7 @@ export type CollabSpaceGroupByOutputType = {
   base_url: string | null
   api_key: string | null
   model: string | null
+  api_type: string
   password: string
   student_pw: string | null
   cryptVersion: number
@@ -291,6 +298,7 @@ export type CollabSpaceWhereInput = {
   base_url?: Prisma.StringNullableFilter<"CollabSpace"> | string | null
   api_key?: Prisma.StringNullableFilter<"CollabSpace"> | string | null
   model?: Prisma.StringNullableFilter<"CollabSpace"> | string | null
+  api_type?: Prisma.StringFilter<"CollabSpace"> | string
   password?: Prisma.StringFilter<"CollabSpace"> | string
   student_pw?: Prisma.StringNullableFilter<"CollabSpace"> | string | null
   cryptVersion?: Prisma.IntFilter<"CollabSpace"> | number
@@ -310,6 +318,7 @@ export type CollabSpaceOrderByWithRelationInput = {
   base_url?: Prisma.SortOrderInput | Prisma.SortOrder
   api_key?: Prisma.SortOrderInput | Prisma.SortOrder
   model?: Prisma.SortOrderInput | Prisma.SortOrder
+  api_type?: Prisma.SortOrder
   password?: Prisma.SortOrder
   student_pw?: Prisma.SortOrderInput | Prisma.SortOrder
   cryptVersion?: Prisma.SortOrder
@@ -332,6 +341,7 @@ export type CollabSpaceWhereUniqueInput = Prisma.AtLeast<{
   base_url?: Prisma.StringNullableFilter<"CollabSpace"> | string | null
   api_key?: Prisma.StringNullableFilter<"CollabSpace"> | string | null
   model?: Prisma.StringNullableFilter<"CollabSpace"> | string | null
+  api_type?: Prisma.StringFilter<"CollabSpace"> | string
   password?: Prisma.StringFilter<"CollabSpace"> | string
   student_pw?: Prisma.StringNullableFilter<"CollabSpace"> | string | null
   cryptVersion?: Prisma.IntFilter<"CollabSpace"> | number
@@ -351,6 +361,7 @@ export type CollabSpaceOrderByWithAggregationInput = {
   base_url?: Prisma.SortOrderInput | Prisma.SortOrder
   api_key?: Prisma.SortOrderInput | Prisma.SortOrder
   model?: Prisma.SortOrderInput | Prisma.SortOrder
+  api_type?: Prisma.SortOrder
   password?: Prisma.SortOrder
   student_pw?: Prisma.SortOrderInput | Prisma.SortOrder
   cryptVersion?: Prisma.SortOrder
@@ -377,6 +388,7 @@ export type CollabSpaceScalarWhereWithAggregatesInput = {
   base_url?: Prisma.StringNullableWithAggregatesFilter<"CollabSpace"> | string | null
   api_key?: Prisma.StringNullableWithAggregatesFilter<"CollabSpace"> | string | null
   model?: Prisma.StringNullableWithAggregatesFilter<"CollabSpace"> | string | null
+  api_type?: Prisma.StringWithAggregatesFilter<"CollabSpace"> | string
   password?: Prisma.StringWithAggregatesFilter<"CollabSpace"> | string
   student_pw?: Prisma.StringNullableWithAggregatesFilter<"CollabSpace"> | string | null
   cryptVersion?: Prisma.IntWithAggregatesFilter<"CollabSpace"> | number
@@ -394,6 +406,7 @@ export type CollabSpaceCreateInput = {
   base_url?: string | null
   api_key?: string | null
   model?: string | null
+  api_type?: string
   password: string
   student_pw?: string | null
   cryptVersion?: number
@@ -413,6 +426,7 @@ export type CollabSpaceUncheckedCreateInput = {
   base_url?: string | null
   api_key?: string | null
   model?: string | null
+  api_type?: string
   password: string
   student_pw?: string | null
   cryptVersion?: number
@@ -431,6 +445,7 @@ export type CollabSpaceUpdateInput = {
   base_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   api_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  api_type?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   student_pw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cryptVersion?: Prisma.IntFieldUpdateOperationsInput | number
@@ -450,6 +465,7 @@ export type CollabSpaceUncheckedUpdateInput = {
   base_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   api_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  api_type?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   student_pw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cryptVersion?: Prisma.IntFieldUpdateOperationsInput | number
@@ -469,6 +485,7 @@ export type CollabSpaceCreateManyInput = {
   base_url?: string | null
   api_key?: string | null
   model?: string | null
+  api_type?: string
   password: string
   student_pw?: string | null
   cryptVersion?: number
@@ -486,6 +503,7 @@ export type CollabSpaceUpdateManyMutationInput = {
   base_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   api_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  api_type?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   student_pw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cryptVersion?: Prisma.IntFieldUpdateOperationsInput | number
@@ -504,6 +522,7 @@ export type CollabSpaceUncheckedUpdateManyInput = {
   base_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   api_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  api_type?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   student_pw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cryptVersion?: Prisma.IntFieldUpdateOperationsInput | number
@@ -522,6 +541,7 @@ export type CollabSpaceCountOrderByAggregateInput = {
   base_url?: Prisma.SortOrder
   api_key?: Prisma.SortOrder
   model?: Prisma.SortOrder
+  api_type?: Prisma.SortOrder
   password?: Prisma.SortOrder
   student_pw?: Prisma.SortOrder
   cryptVersion?: Prisma.SortOrder
@@ -545,6 +565,7 @@ export type CollabSpaceMaxOrderByAggregateInput = {
   base_url?: Prisma.SortOrder
   api_key?: Prisma.SortOrder
   model?: Prisma.SortOrder
+  api_type?: Prisma.SortOrder
   password?: Prisma.SortOrder
   student_pw?: Prisma.SortOrder
   cryptVersion?: Prisma.SortOrder
@@ -563,6 +584,7 @@ export type CollabSpaceMinOrderByAggregateInput = {
   base_url?: Prisma.SortOrder
   api_key?: Prisma.SortOrder
   model?: Prisma.SortOrder
+  api_type?: Prisma.SortOrder
   password?: Prisma.SortOrder
   student_pw?: Prisma.SortOrder
   cryptVersion?: Prisma.SortOrder
@@ -616,6 +638,7 @@ export type CollabSpaceCreateWithoutCollabChatsInput = {
   base_url?: string | null
   api_key?: string | null
   model?: string | null
+  api_type?: string
   password: string
   student_pw?: string | null
   cryptVersion?: number
@@ -634,6 +657,7 @@ export type CollabSpaceUncheckedCreateWithoutCollabChatsInput = {
   base_url?: string | null
   api_key?: string | null
   model?: string | null
+  api_type?: string
   password: string
   student_pw?: string | null
   cryptVersion?: number
@@ -667,6 +691,7 @@ export type CollabSpaceUpdateWithoutCollabChatsInput = {
   base_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   api_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  api_type?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   student_pw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cryptVersion?: Prisma.IntFieldUpdateOperationsInput | number
@@ -685,6 +710,7 @@ export type CollabSpaceUncheckedUpdateWithoutCollabChatsInput = {
   base_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   api_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  api_type?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   student_pw?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cryptVersion?: Prisma.IntFieldUpdateOperationsInput | number
@@ -734,6 +760,7 @@ export type CollabSpaceSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   base_url?: boolean
   api_key?: boolean
   model?: boolean
+  api_type?: boolean
   password?: boolean
   student_pw?: boolean
   cryptVersion?: boolean
@@ -754,6 +781,7 @@ export type CollabSpaceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   base_url?: boolean
   api_key?: boolean
   model?: boolean
+  api_type?: boolean
   password?: boolean
   student_pw?: boolean
   cryptVersion?: boolean
@@ -772,6 +800,7 @@ export type CollabSpaceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   base_url?: boolean
   api_key?: boolean
   model?: boolean
+  api_type?: boolean
   password?: boolean
   student_pw?: boolean
   cryptVersion?: boolean
@@ -790,6 +819,7 @@ export type CollabSpaceSelectScalar = {
   base_url?: boolean
   api_key?: boolean
   model?: boolean
+  api_type?: boolean
   password?: boolean
   student_pw?: boolean
   cryptVersion?: boolean
@@ -801,7 +831,7 @@ export type CollabSpaceSelectScalar = {
   toDelete?: boolean
 }
 
-export type CollabSpaceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "manageEmail" | "base_url" | "api_key" | "model" | "password" | "student_pw" | "cryptVersion" | "mathRender" | "imageUpload" | "question" | "system_prompt" | "createdAt" | "toDelete", ExtArgs["result"]["collabSpace"]>
+export type CollabSpaceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "manageEmail" | "base_url" | "api_key" | "model" | "api_type" | "password" | "student_pw" | "cryptVersion" | "mathRender" | "imageUpload" | "question" | "system_prompt" | "createdAt" | "toDelete", ExtArgs["result"]["collabSpace"]>
 export type CollabSpaceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   collabChats?: boolean | Prisma.CollabSpace$collabChatsArgs<ExtArgs>
   _count?: boolean | Prisma.CollabSpaceCountOutputTypeDefaultArgs<ExtArgs>
@@ -821,6 +851,7 @@ export type $CollabSpacePayload<ExtArgs extends runtime.Types.Extensions.Interna
     base_url: string | null
     api_key: string | null
     model: string | null
+    api_type: string
     password: string
     student_pw: string | null
     cryptVersion: number
@@ -1260,6 +1291,7 @@ export interface CollabSpaceFieldRefs {
   readonly base_url: Prisma.FieldRef<"CollabSpace", 'String'>
   readonly api_key: Prisma.FieldRef<"CollabSpace", 'String'>
   readonly model: Prisma.FieldRef<"CollabSpace", 'String'>
+  readonly api_type: Prisma.FieldRef<"CollabSpace", 'String'>
   readonly password: Prisma.FieldRef<"CollabSpace", 'String'>
   readonly student_pw: Prisma.FieldRef<"CollabSpace", 'String'>
   readonly cryptVersion: Prisma.FieldRef<"CollabSpace", 'Int'>

@@ -4,6 +4,7 @@ import { resolve } from '$app/paths';
 import prisma from '$lib/server/db';
 import { setJwtCookie } from '$lib/server/jwt';
 import { localize, msg } from '$lib/i18n';
+import { parseApiType } from '$lib/api-type';
 
 export const load: PageServerLoad = async () => {
 	return {};
@@ -35,6 +36,7 @@ export const actions: Actions = {
 				base_url: typeof baseUrl === 'string' && baseUrl ? baseUrl : null,
 				api_key: typeof apiKey === 'string' && apiKey ? apiKey : null,
 				model: typeof model === 'string' && model ? model : null,
+				api_type: parseApiType(data.get('api_type')),
 				password,
 				student_pw: typeof studentPw === 'string' && studentPw ? studentPw : null,
 				cryptVersion: 0,

@@ -2,6 +2,7 @@
 	import type { ActionData, PageData } from './$types';
 	import { resolve } from '$app/paths';
 	import { localize, tr } from '$lib/i18n';
+	import { API_TYPE_DOCS, parseApiType, type ApiType } from '$lib/api-type';
 
 	export let data: PageData;
 	export let form: ActionData;
@@ -12,6 +13,7 @@
 	let baseUrl = 'https://api.openai.com/v1/';
 	let apiKey = '';
 	let model = '';
+	let apiType: ApiType = 'chat_completions';
 
 	const parseEnv = () => {
 		const map = new Map<string, string>();
@@ -30,6 +32,7 @@
 		if (map.has('OPENAI_BASE_URL')) baseUrl = map.get('OPENAI_BASE_URL') ?? baseUrl;
 		if (map.has('OPENAI_API_KEY')) apiKey = map.get('OPENAI_API_KEY') ?? apiKey;
 		if (map.has('OPENAI_MODEL')) model = map.get('OPENAI_MODEL') ?? model;
+		if (map.has('OPENAI_API_TYPE')) apiType = parseApiType(map.get('OPENAI_API_TYPE'));
 		showEnvImport = false;
 	};
 </script>
@@ -82,9 +85,29 @@
 			</label>
 		{/if}
 		
+		<fieldset class="api-type-group">
+			<legend>{t('Schnittstellen-Typ', 'Interface type')}<sup class="label-required">*</sup></legend>
+			<label class="api-type-option" class:selected={apiType === 'chat_completions'}>
+				<input type="radio" name="api_type" value="chat_completions" bind:group={apiType} />
+				<span class="api-type-text">
+					<strong>Chat Completions API</strong>
+					<code>/v1/chat/completions</code>
+					<span class="muted">{t('Breit kompatibel – auch für lokale und Open-Source-Server (z. B. Ollama, vLLM).', 'Widely compatible – also for local and open-source servers (e.g. Ollama, vLLM).')}</span>
+				</span>
+			</label>
+			<label class="api-type-option" class:selected={apiType === 'responses'}>
+				<input type="radio" name="api_type" value="responses" bind:group={apiType} />
+				<span class="api-type-text">
+					<strong>Responses API</strong>
+					<code>/v1/responses</code>
+					<span class="muted">{t('Neuere OpenAI-Schnittstelle, nötig für manche aktuellen Modelle.', 'Newer OpenAI interface, required for some current models.')}</span>
+				</span>
+			</label>
+		</fieldset>
+
 		<label>
 			LLM base_url<sup class="label-required">*</sup> 
-			<div class="muted" style="font-weight: 400;">{t('Kompatibel zur', 'Compatible with the')} <a href="https://platform.openai.com/docs/api-reference/chat" target="_blank">OpenAI Chat Completions API (v1)</a>.</div>
+			<div class="muted" style="font-weight: 400;">{t('Kompatibel zur', 'Compatible with the')} <a href={API_TYPE_DOCS[apiType]} target="_blank">{apiType === 'responses' ? 'OpenAI Responses API (v1)' : 'OpenAI Chat Completions API (v1)'}</a>.</div>
 			<input name="base_url" type="text" placeholder="https://flaait.tugraz.at/llmduckt/llmapi/v1/" bind:value={baseUrl} required />
 		</label>
 		<label>
@@ -147,6 +170,63 @@
 </section>
 
 <style>
+	.api-type-group {
+		border: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 0.75rem;
+	}
+
+	.api-type-group legend {
+		font-weight: 600;
+		margin-bottom: 0.5rem;
+		padding: 0;
+	}
+
+	.api-type-option {
+		display: flex;
+		gap: 0.65rem;
+		align-items: flex-start;
+		padding: 0.8rem 0.9rem;
+		border: 2px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		cursor: pointer;
+		transition: border-color 0.15s, background 0.15s;
+	}
+
+	.api-type-option:hover {
+		border-color: var(--primary-2);
+	}
+
+	.api-type-option.selected {
+		border-color: var(--primary);
+		background: rgba(126, 200, 201, 0.12);
+	}
+
+	.api-type-option input {
+		width: auto;
+		margin-top: 0.25rem;
+		accent-color: var(--primary);
+	}
+
+	.api-type-text {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.api-type-text code {
+		font-size: 0.85em;
+		color: var(--primary);
+	}
+
+	.api-type-text .muted {
+		font-weight: 400;
+		font-size: 0.9em;
+	}
+
 	/* .page {
 		max-width: 640px;
 		margin: 2rem auto;

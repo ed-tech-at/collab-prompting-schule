@@ -13,6 +13,7 @@ const collabSpaceAuthArgs = {
 		api_key: true,
 		base_url: true,
 		model: true,
+		api_type: true,
 		system_prompt: true
 	}
 } satisfies Omit<Parameters<typeof prisma.collabSpace.findUnique>[0], 'where'>;

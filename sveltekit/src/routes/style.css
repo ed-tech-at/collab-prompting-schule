@@ -43,7 +43,7 @@
   		font-family: 'Jost', sans-serif;
     }
 
-    textarea, button, input {
+    textarea, button, input, select {
       font-family: 'Jost', sans-serif;
     }
     
@@ -386,7 +386,7 @@
       display: block;
     }
 
-    input[type="text"], input[type="number"],input[type="datetime-local"], input[type="email"], input[type="password"], textarea {
+    input[type="text"], input[type="number"],input[type="datetime-local"], input[type="email"], input[type="password"], textarea, select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
