@@ -315,6 +315,10 @@
 					<input type="checkbox" name="ratings" value="1" />
 					{t('Bewertungen & Kommentare einschließen', 'Include ratings & comments')}
 				</label>
+				<label class="math-render-toggle">
+					<input type="checkbox" name="names" value="1" />
+					{t('Namen der Lernenden nennen', 'Show learners’ names')}
+				</label>
 				<div class="export-actions">
 					<button type="submit" class="btn btn-ghost">
 						{t('PDF erstellen', 'Create PDF')} <i class="fas fa-file-pdf"></i>
